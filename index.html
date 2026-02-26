@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Drug Calculator - Auth</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f6fb;
+        color: #0f172a;
+      }
+      .container {
+        max-width: 480px;
+        margin: 48px auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .row {
+        margin-bottom: 12px;
+      }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+      }
+      button {
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+      }
+      .secondary {
+        background: #475569;
+      }
+      .text-btn {
+        background: transparent;
+        color: #2563eb;
+        padding: 0;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .hidden {
+        display: none;
+      }
+      #status {
+        margin-top: 14px;
+        color: #0f766e;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>AI Drug Calculator</h1>
+
+      <section id="loginView">
+        <div class="row"><input id="email" type="email" placeholder="Email" /></div>
+        <div class="row"><input id="password" type="password" placeholder="Password" /></div>
+        <div class="actions">
+          <button onclick="signIn()">Sign in</button>
+          <button class="text-btn" onclick="showRegister()">Register</button>
+          <button class="text-btn" onclick="showForgotPassword()">Forgot password?</button>
+          <button class="secondary" onclick="continueAsGuest()">Continue as guest</button>
+        </div>
+      </section>
+
+      <section id="registerView" class="hidden">
+        <div class="row"><input id="registerEmail" type="email" placeholder="New account email" /></div>
+        <div class="actions">
+          <button onclick="createAccount()">Create account</button>
+          <button class="secondary" onclick="showLogin()">Back to login</button>
+        </div>
+      </section>
+
+      <section id="forgotView" class="hidden">
+        <div class="row"><input id="forgotEmail" type="email" placeholder="Recovery email" /></div>
+        <div class="actions">
+          <button onclick="sendReset()">Send reset link</button>
+          <button class="secondary" onclick="showLogin()">Back to login</button>
+        </div>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script>
+      const loginView = document.getElementById('loginView');
+      const registerView = document.getElementById('registerView');
+      const forgotView = document.getElementById('forgotView');
+      const statusEl = document.getElementById('status');
+
+      function setView(target) {
+        loginView.classList.toggle('hidden', target !== 'login');
+        registerView.classList.toggle('hidden', target !== 'register');
+        forgotView.classList.toggle('hidden', target !== 'forgot');
+      }
+
+      function setStatus(message) {
+        statusEl.textContent = message;
+      }
+
+      function signIn() {
+        const email = document.getElementById('email').value.trim();
+        if (!email) {
+          setStatus('Please enter an email address.');
+          return;
+        }
+        setStatus(`Signed in as ${email}.`);
+      }
+
+      function showRegister() {
+        setView('register');
+        setStatus('Create your account below.');
+      }
+
+      function showForgotPassword() {
+        setView('forgot');
+        setStatus('Enter your email to receive a reset link.');
+      }
+
+      function continueAsGuest() {
+        setView('login');
+        setStatus('Continuing as guest.');
+      }
+
+      function showLogin() {
+        setView('login');
+        setStatus('Back on login screen.');
+      }
+
+      function createAccount() {
+        const email = document.getElementById('registerEmail').value.trim();
+        setStatus(email ? `Account created for ${email}.` : 'Please enter an email for registration.');
+      }
+
+      function sendReset() {
+        const email = document.getElementById('forgotEmail').value.trim();
+        setStatus(email ? `Password reset link sent to ${email}.` : 'Please enter an email for password reset.');
+      }
+    </script>
+  </body>
+</html>
